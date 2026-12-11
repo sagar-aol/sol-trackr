@@ -2,7 +2,7 @@
 <html lang="en" data-theme="obsidian">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Sol Trackr</title>
     <meta name="description" content="Sol Trackr — Minimalist horological elapsed &amp; countdown time tracker." />
     <meta name="application-name" content="Sol Trackr" />
@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <style>
       /* ==========================================================================
-       Sol Trackr — 1. DESIGN TOKENS & 6 CURATED THEMES (LINEAR GRADIENT DECIMALS)
-       ========================================================================== */
+         Sol Trackr — 1. DESIGN TOKENS & 6 CURATED THEMES (LINEAR GRADIENT DECIMALS)
+         ========================================================================== */
       :root,
       [data-theme="obsidian"] {
         color-scheme: dark;
@@ -165,8 +165,8 @@
       }
 
       /* ==========================================================================
-       2. RESET & BASE TYPOGRAPHY
-       ========================================================================== */
+         2. RESET & BASE TYPOGRAPHY
+         ========================================================================== */
       *,
       *::before,
       *::after {
@@ -207,8 +207,8 @@
       }
 
       /* ==========================================================================
-       3. GPU-ACCELERATED AMBIENT LIGHT ORBS
-       ========================================================================== */
+         3. GPU-ACCELERATED AMBIENT LIGHT ORBS
+         ========================================================================== */
       .ambient-layer {
         position: fixed;
         inset: 0;
@@ -262,31 +262,44 @@
       }
 
       /* ==========================================================================
-       4. LAYOUT SHELL
-       ========================================================================== */
+         4. LAYOUT SHELL (CLEARS FIXED TOP HEADER & FIXED BOTTOM DOCK)
+         ========================================================================== */
       .app-shell {
         position: relative;
         z-index: 1;
         width: 100%;
         max-width: 1040px;
         margin: 0 auto;
-        padding: clamp(50px, 4vw, 44px) clamp(16px, 3vw, 32px) clamp(24px, 3.5vw, 36px);
-        flex: 1;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: calc(84px + env(safe-area-inset-top)) clamp(16px, 3vw, 32px) calc(88px + env(safe-area-inset-bottom));
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        gap: clamp(20px, 2vh, 34px);
       }
 
       /* ==========================================================================
-       5. CENTERED MINIMALIST HOROLOGICAL HEADER (DATE ONLY, NO LOGO/TITLE)
-       ========================================================================== */
+         5. FIXED TOP HOROLOGICAL HEADER (PINNED TO TOP WITH FADE BACKDROP)
+         ========================================================================== */
       .header-wrap {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 6px;
-        width: 100%;
+        padding-top: max(18px, env(safe-area-inset-top));
+        padding-bottom: 14px;
+        padding-left: clamp(16px, 3vw, 32px);
+        padding-right: clamp(16px, 3vw, 32px);
+        background: linear-gradient(to bottom, var(--bg-base) 58%, transparent 100%);
+        pointer-events: none;
+      }
+
+      .header-wrap > * {
+        pointer-events: auto;
       }
 
       .mode-micro-tag {
@@ -319,7 +332,7 @@
         width: 100%;
         max-width: 580px;
         margin: 0 auto;
-        padding: 10px;
+        padding: 4px 10px;
       }
 
       .hairline-l,
@@ -337,7 +350,7 @@
       }
 
       .date-stamp {
-        font-size: clamp(1.7rem, 3vw, 1.85rem);
+        font-size: clamp(1.35rem, 3vw, 1.85rem);
         font-weight: 200;
         letter-spacing: 0.26em;
         text-indent: 0.26em;
@@ -353,8 +366,8 @@
       }
 
       /* ==========================================================================
-       6. SHARED MICRO-LABELS, GLASS CARDS & THEME LINEAR GRADIENT DECIMALS
-       ========================================================================== */
+         6. SHARED MICRO-LABELS, GLASS CARDS & THEME LINEAR GRADIENT DECIMALS
+         ========================================================================== */
       .micro-label {
         font-size: 10px;
         font-weight: 500;
@@ -415,8 +428,8 @@
       }
 
       /* ==========================================================================
-       7. SMART DIRECTION MISMATCH INLINE BANNER
-       ========================================================================== */
+         7. SMART DIRECTION MISMATCH INLINE BANNER
+         ========================================================================== */
       .mismatch-banner {
         display: none;
         align-items: center;
@@ -461,12 +474,14 @@
       }
 
       /* ==========================================================================
-       8. MAIN STAGE & 5 DISPLAY VIEWS
-       ========================================================================== */
+         8. MAIN STAGE (SPREAD EVENLY BETWEEN FIXED TOP & BOTTOM) & 5 DISPLAY VIEWS
+         ========================================================================== */
       .stage {
+        flex: 1;
         display: flex;
         flex-direction: column;
-        gap: clamp(18px, 2.8vh, 26px);
+        justify-content: space-evenly;
+        gap: clamp(20px, 3vh, 36px);
       }
 
       .view-panel {
@@ -744,8 +759,8 @@
       }
 
       /* ==========================================================================
-       9. EXACT CALENDAR-ACCURATE BREAKDOWN (CLEAN, NO NESTED BOXES)
-       ========================================================================== */
+         9. EXACT CALENDAR-ACCURATE BREAKDOWN (CLEAN, NO NESTED BOXES)
+         ========================================================================== */
       .calendar-strip {
         padding: 14px 12px;
         display: flex;
@@ -773,8 +788,8 @@
       }
 
       /* ==========================================================================
-       10. PURE LIVE DATE & TIME READOUT (HOROLOGICAL STYLE, NO DOT/BULLET)
-       ========================================================================== */
+         10. PURE LIVE DATE & TIME READOUT (HOROLOGICAL STYLE, NO DOT/BULLET)
+         ========================================================================== */
       .live-clock-row {
         display: flex;
         align-items: center;
@@ -793,15 +808,26 @@
       }
 
       /* ==========================================================================
-       11. SYMBOL-ONLY FLOATING BOTTOM DOCK
-       ========================================================================== */
+         11. FIXED SYMBOL-ONLY BOTTOM DOCK (PINNED TO BOTTOM WITH FADE BACKDROP)
+         ========================================================================== */
       .dock-wrap {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
         display: flex;
         justify-content: center;
-        width: 100%;
+        padding-top: 14px;
+        padding-bottom: max(18px, env(safe-area-inset-bottom));
+        padding-left: clamp(12px, 3vw, 24px);
+        padding-right: clamp(12px, 3vw, 24px);
+        background: linear-gradient(to top, var(--bg-base) 58%, transparent 100%);
+        pointer-events: none;
       }
 
       .dock {
+        pointer-events: auto;
         display: inline-flex;
         flex-wrap: wrap;
         align-items: center;
@@ -883,7 +909,7 @@
         white-space: nowrap;
         pointer-events: none;
         opacity: 0;
-        z-index: 20;
+        z-index: 25;
         transition:
           opacity 0.16s ease,
           transform 0.16s ease;
@@ -937,8 +963,8 @@
       }
 
       /* ==========================================================================
-       12. GLASSMORPHIC SETTINGS MODAL (SOL TRACKR SETTINGS)
-       ========================================================================== */
+         12. GLASSMORPHIC SETTINGS MODAL (SOL TRACKR SETTINGS)
+         ========================================================================== */
       .modal-backdrop {
         position: fixed;
         inset: 0;
@@ -1214,11 +1240,11 @@
       }
 
       /* ==========================================================================
-       13. TOAST NOTIFICATION
-       ========================================================================== */
+         13. TOAST NOTIFICATION (POSITIONED ABOVE FIXED BOTTOM DOCK)
+         ========================================================================== */
       .toast {
         position: fixed;
-        bottom: 24px;
+        bottom: calc(82px + env(safe-area-inset-bottom));
         left: 50%;
         transform: translate3d(-50%, 16px, 0);
         background: var(--toast-bg);
@@ -1243,15 +1269,21 @@
       }
 
       /* ==========================================================================
-       14. RESPONSIVE & REDUCED MOTION
-       ========================================================================== */
+         14. RESPONSIVE & REDUCED MOTION
+         ========================================================================== */
       @media (max-width: 640px) {
+        .app-shell {
+          padding-bottom: calc(116px + env(safe-area-inset-bottom));
+        }
         .dock {
           border-radius: 20px;
           padding: 10px 12px;
         }
         .dock-divider {
           display: none;
+        }
+        .toast {
+          bottom: calc(110px + env(safe-area-inset-bottom));
         }
       }
 
@@ -1296,23 +1328,23 @@
       <div class="orb orb-2"></div>
     </div>
 
-    <div class="app-shell">
-      <!-- ==================== 1. CENTERED HOROLOGICAL HEADER ==================== -->
-      <header class="header-wrap" aria-label="Sol Trackr reference date">
-        <div id="mode-micro-tag" class="mode-micro-tag" aria-hidden="true">
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 5v14M19 12l-7 7-7-7" />
-          </svg>
-          <span>UNTIL</span>
-        </div>
-        <div class="header">
-          <span class="hairline-l" aria-hidden="true"></span>
-          <h1 id="header-date" class="date-stamp tabular">12<span class="date-sep">·</span>02<span class="date-sep">·</span>2018</h1>
-          <span class="hairline-r" aria-hidden="true"></span>
-        </div>
-      </header>
+    <!-- ==================== 1. FIXED TOP HOROLOGICAL HEADER ==================== -->
+    <header class="header-wrap" aria-label="Sol Trackr reference date">
+      <div id="mode-micro-tag" class="mode-micro-tag" aria-hidden="true">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M19 12l-7 7-7-7" />
+        </svg>
+        <span>UNTIL</span>
+      </div>
+      <div class="header">
+        <span class="hairline-l" aria-hidden="true"></span>
+        <h1 id="header-date" class="date-stamp tabular">12<span class="date-sep">·</span>02<span class="date-sep">·</span>2018</h1>
+        <span class="hairline-r" aria-hidden="true"></span>
+      </div>
+    </header>
 
-      <!-- ==================== 2. MAIN STAGE ==================== -->
+    <!-- ==================== 2. MIDDLE SCROLLABLE / EVENLY SPREAD SHELL ==================== -->
+    <div class="app-shell">
       <main class="stage" aria-label="Sol Trackr live metrics">
         <!-- Graceful Direction Mismatch Banner -->
         <div id="mismatch-banner" class="mismatch-banner" role="status">
@@ -1383,96 +1415,96 @@
           <span id="live-time" class="live-time">--:--:--</span>
         </section>
       </main>
-
-      <!-- ==================== 5. SYMBOL-ONLY FLOATING BOTTOM DOCK ==================== -->
-      <footer class="dock-wrap" aria-label="Sol Trackr controls">
-        <div class="dock">
-          <!-- 5 Display Mode Icon Buttons -->
-          <nav class="dock-group" aria-label="Display mode">
-            <button type="button" class="icon-btn" data-view="uniform" data-tip="Uniform" title="Uniform" aria-label="Uniform grid" aria-pressed="true">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <rect x="3" y="3" width="7" height="7" rx="1.5" />
-                <rect x="14" y="3" width="7" height="7" rx="1.5" />
-                <rect x="3" y="14" width="7" height="7" rx="1.5" />
-                <rect x="14" y="14" width="7" height="7" rx="1.5" />
-              </svg>
-            </button>
-            <button type="button" class="icon-btn" data-view="dials" data-tip="Dials" title="Dials" aria-label="Horological dials" aria-pressed="false">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <circle cx="12" cy="12" r="9" />
-                <path stroke-linecap="round" d="M12 12l4-3" />
-                <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
-              </svg>
-            </button>
-            <button type="button" class="icon-btn" data-view="charts" data-tip="Charts" title="Charts" aria-label="Horizontal charts" aria-pressed="false">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <path d="M4 6h14M4 12h16M4 18h10" />
-              </svg>
-            </button>
-            <button type="button" class="icon-btn" data-view="percentiles" data-tip="Percentiles" title="Percentiles" aria-label="Percentiles and milestones" aria-pressed="false">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <path d="M19 5L5 19" />
-                <circle cx="7" cy="7" r="2.2" />
-                <circle cx="17" cy="17" r="2.2" />
-              </svg>
-            </button>
-            <button type="button" class="icon-btn" data-view="ledger" data-tip="Ledger" title="Ledger" aria-label="Minimalist ledger" aria-pressed="false">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <path d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-              </svg>
-            </button>
-          </nav>
-
-          <span class="dock-divider" aria-hidden="true"></span>
-
-          <!-- 6 Theme Swatches -->
-          <div class="swatches" role="group" aria-label="Color theme">
-            <button type="button" class="swatch" data-theme-set="obsidian" title="Obsidian" aria-label="Obsidian theme" aria-pressed="true" style="background: linear-gradient(135deg, #27272a, #38bdf8)"></button>
-            <button type="button" class="swatch" data-theme-set="midnight" title="Midnight" aria-label="Midnight theme" aria-pressed="false" style="background: linear-gradient(135deg, #1e3a8a, #818cf8)"></button>
-            <button type="button" class="swatch" data-theme-set="emerald" title="Emerald" aria-label="Emerald theme" aria-pressed="false" style="background: linear-gradient(135deg, #064e3b, #34d399)"></button>
-            <button type="button" class="swatch" data-theme-set="amber" title="Amber" aria-label="Amber theme" aria-pressed="false" style="background: linear-gradient(135deg, #78350f, #fbbf24)"></button>
-            <button type="button" class="swatch" data-theme-set="crimson" title="Crimson" aria-label="Crimson theme" aria-pressed="false" style="background: linear-gradient(135deg, #881337, #fb7185)"></button>
-            <button type="button" class="swatch" data-theme-set="daylight" title="Daylight" aria-label="Daylight theme" aria-pressed="false" style="background: linear-gradient(135deg, #f6f4ef, #3730a3)"></button>
-          </div>
-
-          <span class="dock-divider" aria-hidden="true"></span>
-
-          <!-- 4 Action Icon Buttons -->
-          <div class="dock-group" aria-label="Sol Trackr actions">
-            <button type="button" id="btn-tz" class="icon-btn" data-tip="Local Time" title="Toggle Local / UTC" aria-label="Toggle Local or UTC timezone" aria-pressed="false">
-              <!-- Local Clock Icon -->
-              <svg id="icon-tz-local" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-              </svg>
-              <!-- UTC Globe Icon -->
-              <svg id="icon-tz-utc" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display: none">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
-              </svg>
-            </button>
-            <button type="button" id="btn-snapshot" class="icon-btn" data-tip="Copy Snapshot" title="Copy Snapshot" aria-label="Copy Sol Trackr text snapshot">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="8" y="4" width="8" height="4" rx="1" />
-                <path d="M16 6h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2" />
-              </svg>
-            </button>
-            <button type="button" id="btn-share" class="icon-btn" data-tip="Copy Link" title="Copy Share Link" aria-label="Copy shareable Sol Trackr link">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-              </svg>
-            </button>
-            <button type="button" id="btn-settings" class="icon-btn" data-tip="Settings" title="Sol Trackr Settings" aria-label="Open Sol Trackr settings">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3" />
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </footer>
     </div>
+
+    <!-- ==================== 5. FIXED SYMBOL-ONLY BOTTOM DOCK ==================== -->
+    <footer class="dock-wrap" aria-label="Sol Trackr controls">
+      <div class="dock">
+        <!-- 5 Display Mode Icon Buttons -->
+        <nav class="dock-group" aria-label="Display mode">
+          <button type="button" class="icon-btn" data-view="uniform" data-tip="Uniform" title="Uniform" aria-label="Uniform grid" aria-pressed="true">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" data-view="dials" data-tip="Dials" title="Dials" aria-label="Horological dials" aria-pressed="false">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" d="M12 12l4-3" />
+              <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" data-view="charts" data-tip="Charts" title="Charts" aria-label="Horizontal charts" aria-pressed="false">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 6h14M4 12h16M4 18h10" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" data-view="percentiles" data-tip="Percentiles" title="Percentiles" aria-label="Percentiles and milestones" aria-pressed="false">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M19 5L5 19" />
+              <circle cx="7" cy="7" r="2.2" />
+              <circle cx="17" cy="17" r="2.2" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" data-view="ledger" data-tip="Ledger" title="Ledger" aria-label="Minimalist ledger" aria-pressed="false">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+            </svg>
+          </button>
+        </nav>
+
+        <span class="dock-divider" aria-hidden="true"></span>
+
+        <!-- 6 Theme Swatches -->
+        <div class="swatches" role="group" aria-label="Color theme">
+          <button type="button" class="swatch" data-theme-set="obsidian" title="Obsidian" aria-label="Obsidian theme" aria-pressed="true" style="background: linear-gradient(135deg, #27272a, #38bdf8)"></button>
+          <button type="button" class="swatch" data-theme-set="midnight" title="Midnight" aria-label="Midnight theme" aria-pressed="false" style="background: linear-gradient(135deg, #1e3a8a, #818cf8)"></button>
+          <button type="button" class="swatch" data-theme-set="emerald" title="Emerald" aria-label="Emerald theme" aria-pressed="false" style="background: linear-gradient(135deg, #064e3b, #34d399)"></button>
+          <button type="button" class="swatch" data-theme-set="amber" title="Amber" aria-label="Amber theme" aria-pressed="false" style="background: linear-gradient(135deg, #78350f, #fbbf24)"></button>
+          <button type="button" class="swatch" data-theme-set="crimson" title="Crimson" aria-label="Crimson theme" aria-pressed="false" style="background: linear-gradient(135deg, #881337, #fb7185)"></button>
+          <button type="button" class="swatch" data-theme-set="daylight" title="Daylight" aria-label="Daylight theme" aria-pressed="false" style="background: linear-gradient(135deg, #f6f4ef, #3730a3)"></button>
+        </div>
+
+        <span class="dock-divider" aria-hidden="true"></span>
+
+        <!-- 4 Action Icon Buttons -->
+        <div class="dock-group" aria-label="Sol Trackr actions">
+          <button type="button" id="btn-tz" class="icon-btn" data-tip="Local Time" title="Toggle Local / UTC" aria-label="Toggle Local or UTC timezone" aria-pressed="false">
+            <!-- Local Clock Icon -->
+            <svg id="icon-tz-local" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <!-- UTC Globe Icon -->
+            <svg id="icon-tz-utc" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display: none">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+            </svg>
+          </button>
+          <button type="button" id="btn-snapshot" class="icon-btn" data-tip="Copy Snapshot" title="Copy Snapshot" aria-label="Copy Sol Trackr text snapshot">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="4" width="8" height="4" rx="1" />
+              <path d="M16 6h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2" />
+            </svg>
+          </button>
+          <button type="button" id="btn-share" class="icon-btn" data-tip="Copy Link" title="Copy Share Link" aria-label="Copy shareable Sol Trackr link">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </button>
+          <button type="button" id="btn-settings" class="icon-btn" data-tip="Settings" title="Sol Trackr Settings" aria-label="Open Sol Trackr settings">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </footer>
 
     <!-- ==================== 6. GLASSMORPHIC SOL TRACKR SETTINGS MODAL ==================== -->
     <div id="settings-backdrop" class="modal-backdrop" aria-hidden="true">
@@ -1556,8 +1588,8 @@
         "use strict";
 
         /* ========================================================================
-         Sol Trackr — 1. CONSTANTS & CONFIGURATION
-         ======================================================================== */
+           Sol Trackr — 1. CONSTANTS & CONFIGURATION
+           ======================================================================== */
         const APP_NAME = "Sol Trackr";
         const STORAGE_PREFIX = "soltrackr_";
         const DEFAULT_FROM = { y: 2018, mo: 2, d: 12, h: 0, mi: 0, s: 0 };
@@ -1590,8 +1622,8 @@
         const DIAL_CIRC = 2 * Math.PI * DIAL_R;
 
         /* ========================================================================
-         2. SAFE BROWSER API WRAPPERS & DOM WRITE CACHES
-         ======================================================================== */
+           2. SAFE BROWSER API WRAPPERS & DOM WRITE CACHES
+           ======================================================================== */
         const $ = (id) => document.getElementById(id);
 
         const storage = {
@@ -1662,8 +1694,8 @@
         }
 
         /* ========================================================================
-         3. FORMATTING & CALENDAR MATH UTILITIES
-         ======================================================================== */
+           3. FORMATTING & CALENDAR MATH UTILITIES
+           ======================================================================== */
         const pad2 = (n) => (n < 10 ? "0" + n : "" + n);
 
         function formatInt(n) {
@@ -1848,8 +1880,8 @@
         }
 
         /* ========================================================================
-         4. APPLICATION STATE (URL PARAMS -> LOCALSTORAGE -> DEFAULTS)
-         ======================================================================== */
+           4. APPLICATION STATE (URL PARAMS -> LOCALSTORAGE -> DEFAULTS)
+           ======================================================================== */
         let params;
         try {
           params = new URLSearchParams(window.location.search);
@@ -1885,8 +1917,8 @@
         let modalDraftMode = clockMode;
 
         /* ========================================================================
-         5. DOM NODE REGISTRY & VIEW BUILDERS
-         ======================================================================== */
+           5. DOM NODE REGISTRY & VIEW BUILDERS
+           ======================================================================== */
         const nodes = {
           uniform: [],
           dials: [],
@@ -1931,9 +1963,9 @@
             const card = document.createElement("div");
             card.className = "card uniform-card";
             card.innerHTML = `
-            <span class="micro-label">${u.label}</span>
-            <div class="uniform-val mono"><span class="val-int" data-int>0</span><span class="val-frac" data-frac>.00</span></div>
-          `;
+              <span class="micro-label">${u.label}</span>
+              <div class="uniform-val mono"><span class="val-int" data-int>0</span><span class="val-frac" data-frac>.00</span></div>
+            `;
             uniformGrid.appendChild(card);
             nodes.uniform.push({
               intEl: card.querySelector("[data-int]"),
@@ -1947,20 +1979,20 @@
             const card = document.createElement("div");
             card.className = "card dial-card";
             card.innerHTML = `
-            <div class="dial-wrap">
-              <svg class="dial-svg" viewBox="0 0 120 120" aria-hidden="true">
-                <circle class="dial-track" cx="60" cy="60" r="${DIAL_R}" />
-                <circle class="dial-progress" cx="60" cy="60" r="${DIAL_R}"
-                  stroke-dasharray="${DIAL_CIRC.toFixed(2)}"
-                  stroke-dashoffset="${DIAL_CIRC.toFixed(2)}" data-ring />
-              </svg>
-              <div class="dial-center">
-                <span class="micro-label">${u.label}</span>
-                <div class="dial-val mono"><span class="val-int" data-int>0</span><span class="val-frac" data-frac></span></div>
-                <span class="dial-pct mono" data-pct>0.0%</span>
+              <div class="dial-wrap">
+                <svg class="dial-svg" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="dial-track" cx="60" cy="60" r="${DIAL_R}" />
+                  <circle class="dial-progress" cx="60" cy="60" r="${DIAL_R}"
+                    stroke-dasharray="${DIAL_CIRC.toFixed(2)}"
+                    stroke-dashoffset="${DIAL_CIRC.toFixed(2)}" data-ring />
+                </svg>
+                <div class="dial-center">
+                  <span class="micro-label">${u.label}</span>
+                  <div class="dial-val mono"><span class="val-int" data-int>0</span><span class="val-frac" data-frac></span></div>
+                  <span class="dial-pct mono" data-pct>0.0%</span>
+                </div>
               </div>
-            </div>
-          `;
+            `;
             dialsGrid.appendChild(card);
             nodes.dials.push({
               ringEl: card.querySelector("[data-ring]"),
@@ -1976,15 +2008,15 @@
             const row = document.createElement("div");
             row.className = "chart-row";
             row.innerHTML = `
-            <div class="chart-head">
-              <span class="micro-label">${u.label}</span>
-              <div class="chart-meta mono">
-                <span class="chart-val"><span class="val-int" data-int>0</span><span class="val-frac" data-frac></span></span>
-                <span class="chart-pct" data-pct>0.0%</span>
+              <div class="chart-head">
+                <span class="micro-label">${u.label}</span>
+                <div class="chart-meta mono">
+                  <span class="chart-val"><span class="val-int" data-int>0</span><span class="val-frac" data-frac></span></span>
+                  <span class="chart-pct" data-pct>0.0%</span>
+                </div>
               </div>
-            </div>
-            <div class="prog-track"><div class="prog-fill" data-bar></div></div>
-          `;
+              <div class="prog-track"><div class="prog-fill" data-bar></div></div>
+            `;
             chartsList.appendChild(row);
             nodes.charts.push({
               intEl: row.querySelector("[data-int]"),
@@ -2000,15 +2032,15 @@
             const card = document.createElement("div");
             card.className = "card cycle-card";
             card.innerHTML = `
-            <div class="cycle-top">
-              <div class="cycle-left">
-                <span class="micro-label">${u.label}</span>
-                <span class="cycle-next mono" data-next>→ 1 ${u.abbr}</span>
+              <div class="cycle-top">
+                <div class="cycle-left">
+                  <span class="micro-label">${u.label}</span>
+                  <span class="cycle-next mono" data-next>→ 1 ${u.abbr}</span>
+                </div>
+                <span class="cycle-pct mono" data-pct>0.00%</span>
               </div>
-              <span class="cycle-pct mono" data-pct>0.00%</span>
-            </div>
-            <div class="prog-track"><div class="prog-fill" data-bar></div></div>
-          `;
+              <div class="prog-track"><div class="prog-fill" data-bar></div></div>
+            `;
             cyclesGrid.appendChild(card);
             nodes.cycles.push({
               nextEl: card.querySelector("[data-next]"),
@@ -2023,16 +2055,16 @@
             const card = document.createElement("div");
             card.className = "card milestone-card";
             card.innerHTML = `
-            <div class="milestone-head">
-              <span class="micro-label">${m.label}</span>
-              <span class="milestone-target mono" data-target>--</span>
-            </div>
-            <div class="prog-track"><div class="prog-fill" data-bar></div></div>
-            <div class="milestone-head">
-              <span class="milestone-rem mono" data-rem>--</span>
-              <span class="milestone-rem mono" data-pct>0.00%</span>
-            </div>
-          `;
+              <div class="milestone-head">
+                <span class="micro-label">${m.label}</span>
+                <span class="milestone-target mono" data-target>--</span>
+              </div>
+              <div class="prog-track"><div class="prog-fill" data-bar></div></div>
+              <div class="milestone-head">
+                <span class="milestone-rem mono" data-rem>--</span>
+                <span class="milestone-rem mono" data-pct>0.00%</span>
+              </div>
+            `;
             milestonesGrid.appendChild(card);
             nodes.milestones.push({
               targetEl: card.querySelector("[data-target]"),
@@ -2048,9 +2080,9 @@
             const row = document.createElement("div");
             row.className = "ledger-row";
             row.innerHTML = `
-            <span class="micro-label">${u.label}</span>
-            <div class="ledger-val mono"><span class="val-int" data-int>0</span><span class="val-frac" data-frac></span></div>
-          `;
+              <span class="micro-label">${u.label}</span>
+              <div class="ledger-val mono"><span class="val-int" data-int>0</span><span class="val-frac" data-frac></span></div>
+            `;
             ledgerList.appendChild(row);
             nodes.ledger.push({
               intEl: row.querySelector("[data-int]"),
@@ -2060,8 +2092,8 @@
         }
 
         /* ========================================================================
-         6. STATE APPLY FUNCTIONS
-         ======================================================================== */
+           6. STATE APPLY FUNCTIONS
+           ======================================================================== */
         function applyTheme(theme) {
           activeTheme = VALID_THEMES.includes(theme) ? theme : "obsidian";
           document.documentElement.setAttribute("data-theme", activeTheme);
@@ -2125,8 +2157,8 @@
         }
 
         /* ========================================================================
-         7. UNIFIED 60FPS ANIMATION LOOP
-         ======================================================================== */
+           7. UNIFIED 60FPS ANIMATION LOOP
+           ======================================================================== */
         function tick() {
           const now = new Date();
           const rawDiff = clockMode === "up" ? now.getTime() - refDate.getTime() : refDate.getTime() - now.getTime();
@@ -2238,8 +2270,8 @@
         }
 
         /* ========================================================================
-         8. SETTINGS MODAL LOGIC (DATE, TIME, FORMATTER, DIRECTION & PRESETS)
-         ======================================================================== */
+           8. SETTINGS MODAL LOGIC (DATE, TIME, FORMATTER, DIRECTION & PRESETS)
+           ======================================================================== */
         const backdrop = $("settings-backdrop");
         const inputDate = $("input-date");
         const inputTime = $("input-time");
@@ -2385,8 +2417,8 @@
         }
 
         /* ========================================================================
-         9. TOAST, CLIPBOARD, SNAPSHOT & SHARE LINK
-         ======================================================================== */
+           9. TOAST, CLIPBOARD, SNAPSHOT & SHARE LINK
+           ======================================================================== */
         let toastTimer = null;
         function showToast(msg) {
           const el = $("toast");
@@ -2463,8 +2495,8 @@
         }
 
         /* ========================================================================
-         10. SUBTLE POINTER SPECULAR REFLECTION ON CARDS
-         ======================================================================== */
+           10. SUBTLE POINTER SPECULAR REFLECTION ON CARDS
+           ======================================================================== */
         function bindCardSpecular() {
           if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
           document.addEventListener(
@@ -2481,8 +2513,8 @@
         }
 
         /* ========================================================================
-         11. INITIALIZATION
-         ======================================================================== */
+           11. INITIALIZATION
+           ======================================================================== */
         function init() {
           buildViews();
           applyTheme(activeTheme);
